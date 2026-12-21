@@ -1,0 +1,21 @@
+{
+  "name": "Áďa háčkuje – Adéla Wneková",
+  "short_name": "Áďa háčkuje",
+  "lang": "cs",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f9f6ec",
+  "theme_color": "#242d20",
+  "icons": [
+    {
+      "src": "ikony/ikona-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "ikony/ikona-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
