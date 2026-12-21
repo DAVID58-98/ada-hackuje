@@ -1,21 +1,32 @@
 (() => {
   'use strict';
-  // Sem po potvrzení stačí vložit e-mail Adély mezi uvozovky.
-  const EMAIL = '';
   const $ = sel=>document.querySelector(sel);
   const all = sel=>[...document.querySelectorAll(sel)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const menu=$('#menu'), menuButton=$('.burger'), detail=$('#detail');
   const motion=()=>reduce.matches?'instant':'smooth';
-  function menuOpen(isOpen){
+  let closing;
+  function menuOpen(isOpen,animateClose=false){
+    closing?.cancel();
+    closing=null;
     document.body.classList.toggle('open',isOpen);
     menuButton.setAttribute('aria-expanded',String(isOpen));
     menuButton.setAttribute('aria-label',isOpen?'Zavřít menu':'Otevřít menu');
     $('main').inert=$('footer').inert=isOpen;
-    menu.hidden=!isOpen;
+    menu.inert=!isOpen;
+    if(isOpen){
+      menu.hidden=false;
+      menu.scrollTop=0;
+    }else if(animateClose && !reduce.matches && !menu.hidden){
+      closing=menu.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-18px)'}],
+        {duration:220,easing:'ease-in'});
+      closing.onfinish=()=>{menu.hidden=true;closing=null};
+    }else menu.hidden=true;
   }
-  menuButton.onclick=()=>menuOpen(menu.hidden);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){menuOpen(false);menuButton.focus()}});
+  menuButton.onclick=()=>menuOpen(menu.hidden||!!closing,true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!menu.hidden&&!closing){menuOpen(false,true);menuButton.focus({preventScroll:true})}
+  });
   matchMedia('(max-width:760px)').onchange=()=>menuOpen(false);
   window.addEventListener('pageshow',()=>menuOpen(false));
   function visit(target){
@@ -150,40 +161,8 @@
     },{rootMargin:'0px 0px -6% 0px'});
     steps.forEach(s=>open.observe(s));
   }
-  const form=$('#inquiry'), msg=$('#message'), topic=$('#topic'), status=$('#status');
-  const manual=$('#copyText'), reply=$('#reply');
-  if(EMAIL){
-    $('#delivery').textContent='Poptávka se otevře v e-mailové aplikaci. Tam ji můžete upravit a odeslat na '+EMAIL+'.';
-    $('form .pill span').textContent='Otevřít v e-mailu';
-  }
-  const sendLink=$('.sendLink');
-  function clear(){status.textContent='';manual.value='';manual.hidden=sendLink.hidden=true;msg.setCustomValidity('')}
-  function choose(name){
-    clear();topic.value=name;
-  }
+  function choose(name){$('#topic').value=name}
   $('#choose').onclick=()=>{
     detail.close();choose(current.dataset.topic);visit($('#kontakt'));
-  };
-  form.addEventListener('input',clear);
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    if(!msg.value.trim()){msg.setCustomValidity('Napište pár slov o své představě.');msg.reportValidity();return}
-    const who=$('#author').value.trim(), email=reply.value.trim();
-    const title='Nezávazná poptávka – '+topic.value;
-    const text='Dobrý den, Adélo,\n\n'+msg.value.trim()+'\n\nDěkuji.'+(who?'\n'+who:'')+(email?'\n'+email:'');
-    if(EMAIL){
-      location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text);
-      manual.value=text;manual.hidden=false;status.textContent='Pokud se e-mail neotevřel, můžete si zprávu zkopírovat.';return;
-    }
-    const value=title+'\n\n'+text;
-    let copied=false;
-    try{await navigator.clipboard.writeText(value);copied=true}catch{
-      manual.value=value;manual.hidden=false;manual.focus();manual.select();
-      try{copied=document.execCommand('copy')}catch{}
-    }
-    manual.hidden=copied;
-    sendLink.hidden=false;
-    status.textContent=copied?'Hotovo, zpráva je ve schránce. Teď ji vložte do zprávy na Instagramu a odešlete.':'Označenou zprávu si zkopírujte ručně a vložte ji do zprávy na Instagramu.';
-    (copied?sendLink:manual).scrollIntoView({block:'nearest'});
   };
 })();
