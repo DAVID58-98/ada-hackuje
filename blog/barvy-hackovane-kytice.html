@@ -154,9 +154,13 @@
     <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu"><i></i><i></i></button>
   </nav>
 </header>
-<div id="menu" hidden>
+<div id="menu" role="navigation" aria-label="Mobilní navigace" hidden>
   <a href="../index.html#pribeh">Příběh</a><a href="../index.html#o-mne">O mně</a><a href="../index.html#inspirace">Inspirace</a><a href="../index.html#postup">Jak to funguje</a><a href="../index.html#cenik">Ceník</a><a href="../blog.html">Blog</a>
   <a href="../index.html#kontakt">Kontakt <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  <svg class="menuBloom" viewBox="0 0 165 136" aria-hidden="true">
+    <path pathLength="1" d="M9 115C30 93 47 122 67 109C88 96 63 85 61 101C59 118 85 95.6 99.76 88.73"/>
+    <use href="#znak" transform="translate(87 16) rotate(19 23 35) scale(1.48)"/>
+  </svg>
 </div>
 <main>
   <article class="story wrap">
@@ -203,9 +207,9 @@
     <span class="craft">Ruční háčkování</span>
   </a>
   <div class="footLinks">
-    <span class="copyright">©&nbsp;2027</span>
+    <span class="copyright">Copyright © 2027</span>
     <a href="../blog.html">Blog</a>
-    <a href="../gdpr.html">Osobní údaje a cookies</a>
+    <a href="../gdpr.html">GDPR</a>
   </div>
   <a href="#nahoru" class="top">Zpět nahoru <svg aria-hidden="true"><use href="#dolu"/></svg></a>
 </footer>
