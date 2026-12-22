@@ -34,7 +34,7 @@
     target.tabIndex=-1;target.focus({preventScroll:true});target.removeAttribute('tabindex');
     if(target.id==='pribeh'||target.id==='nahoru')window.scrollTo({top:0,behavior:motion()});
     else window.scrollTo({top:target.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+1,behavior:motion()});
-    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
   }
   all('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -43,12 +43,51 @@
     if(link.dataset.item)choose(link.dataset.item);
     visit(target);
   }));
-  // Články a stránka se zásadami sdílejí jen navigaci.
+  const topics=$('.topics');
+  if(topics){
+    const cards=all('.posts article');
+    const buttons=all('.topics button');
+    function filter(topic){
+      for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.filter===topic));
+      for(const card of cards)card.hidden=topic!=='vse' && card.dataset.group!==topic;
+      $('.posts').classList.toggle('allTopics',topic==='vse');
+      $('#topicCount').textContent='Počet článků ve výběru je '+cards.filter(c=>!c.hidden).length+'.';
+    }
+    for(const button of buttons)button.onclick=()=>{
+      filter(button.dataset.filter);
+      history.replaceState({...history.state,blog:button.dataset.filter},'');
+    };
+    filter(buttons.find(b=>b.dataset.filter===history.state?.blog)?.dataset.filter||'vse');
+    topics.hidden=false;
+  }
+  const calculator=$('.yarnCalc');
+  if(calculator){
+    const fields=all('.yarnCalc input'), result=$('.yarnCalc output');
+    const plural=new Intl.PluralRules('cs');
+    function countBalls(){
+      if(fields.some(field=>!field.validity.valid)){
+        result.textContent='Do obou polí zadejte celé metry od 1 do 1 000 000.';
+        return;
+      }
+      const [need,length]=fields.map(field=>field.valueAsNumber);
+      const n=Math.ceil(need/length);
+      const unit={one:'klubíčko',few:'klubíčka',other:'klubíček'}[plural.select(n)];
+      const left=n*length-need;
+      result.textContent='Potřebujete '+n.toLocaleString('cs')+' '+unit+'. '+
+        (left?'Zbude vám '+left.toLocaleString('cs')+' m.':'Vyjde to přesně, bez rezervy.');
+    }
+    calculator.oninput=countBalls;
+    countBalls();
+    calculator.hidden=false;
+  }
+  // Galerie a poptávka jsou jen na úvodní stránce.
   if (!detail) return;
   const inspiration=$('#inspirace'), gallery=$('.gallery'), pieces=all('.piece');
   const autoplay=$('.autoplay'), preview=$('.preview');
   const interval=5000;
-  let index=0, timer, start, swiped=false, paused=reduce.matches;
+  const selectedPhoto=()=>pieces.findIndex(piece=>piece.dataset.anchor===location.hash.slice(1));
+  const requested=selectedPhoto();
+  let index=Math.max(0,requested), timer, start, swiped=false, paused=reduce.matches||requested>=0;
   let inView= !('IntersectionObserver' in window), hovering=false;
   const number=n=>String(n).padStart(2,'0');
   function schedule(){
@@ -93,6 +132,13 @@
   gallery.classList.add('stack');
   showPhoto();
   pause(paused);
+  window.addEventListener('hashchange',()=>{
+    const photo=selectedPhoto();
+    if(photo<0)return;
+    index=photo;
+    pause(true);
+    showPhoto();
+  });
   $('.back').onclick=()=>slide(-1);
   $('.next').onclick=()=>slide(1);
   autoplay.onclick=()=>pause(!paused);

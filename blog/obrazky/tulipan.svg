@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+  <title>Tulipán s kartičkou pro paní učitelku</title>
+  <defs>
+    <pattern id="loops" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M1 1Q1 8 8 11Q15 8 15 1M8 11V3" stroke="#fff9dc" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".55"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="M1 1L5 3 1 5" fill="none" stroke="#3b4937" stroke-width="1"/></marker>
+    <path id="tulip" d="M211 115Q228 130 252 126Q278 80 300 67Q336 88 350 119Q367 121 391 104C429 195 371 269 300 267C222 262 181 202 211 115Z"/>
+  </defs>
+  <rect width="600" height="600" fill="#e8e4d3"/>
+  <g stroke="#3b4937" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    
+  <g transform="rotate(12 300 300)">
+  <path d="M296 230Q289 422 299 515Q304 525 309 515Q299 422 306 230Z" fill="#889976"/>
+  <path d="M297 446Q272 345 170 298Q185 438 297 446Z" fill="#9aa584"/>
+  <path d="M296 446Q248 399 201 341M243 392L237 355M254 404L214 397"/>
+  <path d="M304 431Q315 301 461 245Q391 433 304 431Z" fill="#748a69"/>
+  <path d="M304 431Q338 388 427 286M366 358L411 329M343 380L351 341"/>
+  <use href="#tulip" fill="#cc806c"/><use href="#tulip" fill="url(#loops)"/>
+  <path d="M211 115Q343 127 352 251M391 104Q281 122 267 260M248 140Q282 153 300 221" stroke-width="3"/>
+  <path d="M302 391C210 350 233 322 256 342C277 361 294 383 302 391C310 361 352 323 353 354C354 377 303 384 297 393Q311 448 348 486M303 390Q290 424 244 466" stroke-width="5" stroke="#8c5937"/>
+  <g transform="translate(314 397) rotate(-23)">
+    <path d="M-13 25L10 -10H136V89H10L-13 55Z" fill="#fff9ec"/>
+    <circle cx="7" cy="40" r="6"/><text x="75" y="48"  text-anchor="middle" fill="#303c2b" font-size="26" font-family="Georgia,serif" font-style="italic" stroke="none">Děkuji</text>
+    <path d="M-8 -7Q-12 30 7 40"/>
+  </g></g>
+  </g>
+</svg>

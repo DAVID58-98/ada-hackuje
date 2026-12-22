@@ -42,6 +42,16 @@
       "inLanguage": "cs",
       "publisher": {
         "@id": "https://adahackuje.cz/#adela"
+      },
+      "hasPart": {
+        "@type": "Blog",
+        "@id": "https://adahackuje.cz/blog.html",
+        "url": "https://adahackuje.cz/blog.html",
+        "name": "Blog o háčkování",
+        "author": {
+          "@id": "https://adahackuje.cz/#adela"
+        },
+        "inLanguage": "cs"
       }
     },
     {
@@ -142,13 +152,13 @@
     <a class="under" href="#inspirace">Inspirace</a>
     <a class="under" href="#postup">Jak to funguje</a>
     <a class="under" href="#cenik">Ceník</a>
-    <a class="under" href="blog.html">Blog</a>
+    <a class="under" href="blog.html" aria-label="Blog o háčkování">Blog</a>
     <a class="pill" href="#kontakt">Kontakt <svg aria-hidden="true"><use href="#ne"/></svg></a>
     <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu"><i></i><i></i></button>
   </nav>
 </header>
 <div id="menu" role="navigation" aria-label="Mobilní navigace" hidden>
-  <a href="#pribeh">Příběh</a><a href="#o-mne">O mně</a><a href="#inspirace">Inspirace</a><a href="#postup">Jak to funguje</a><a href="#cenik">Ceník</a><a href="blog.html">Blog</a>
+  <a href="#pribeh">Příběh</a><a href="#o-mne">O mně</a><a href="#inspirace">Inspirace</a><a href="#postup">Jak to funguje</a><a href="#cenik">Ceník</a><a href="blog.html" aria-label="Blog o háčkování">Blog</a>
   <a href="#kontakt">Kontakt <svg aria-hidden="true"><use href="#ne"/></svg></a>
   <svg class="menuBloom" viewBox="0 0 165 136" aria-hidden="true">
     <path pathLength="1" d="M9 115C30 93 47 122 67 109C88 96 63 85 61 101C59 118 85 95.6 99.76 88.73"/>
@@ -199,6 +209,11 @@
   </svg>
 </section>
 <section id="inspirace" class="inspiration wrap" aria-labelledby="galleryTitle">
+  <span id="inspirace-kabelky" class="galleryAnchor" aria-hidden="true"></span>
+  <span id="inspirace-kvetiny" class="galleryAnchor" aria-hidden="true"></span>
+  <span id="inspirace-obleceni" class="galleryAnchor" aria-hidden="true"></span>
+  <span id="inspirace-do-bytu" class="galleryAnchor" aria-hidden="true"></span>
+  <span id="inspirace-hracky" class="galleryAnchor" aria-hidden="true"></span>
   <div class="sectionHead">
     <div class="label">Inspirace<i></i>
       <div class="playback">
@@ -219,23 +234,23 @@
   </div>
   <div class="album">
     <div class="gallery">
-      <button class="piece" data-topic="Kabelka nebo taška" data-blurb="Na rameno, nebo do ruky? Napište mi, co se má dovnitř vejít a jak dlouhé ucho vám vyhovuje." aria-haspopup="dialog">
+      <button class="piece" data-anchor="inspirace-kabelky" data-topic="Kabelka nebo taška" data-blurb="Na rameno, nebo do ruky? Napište mi, co se má dovnitř vejít a jak dlouhé ucho vám vyhovuje." aria-haspopup="dialog">
         <span class="photo"><img src="media/kabelka.webp" width="1122" height="1402" alt="Pudrově růžová háčkovaná kabelka položená na dřevěné židli" loading="lazy" draggable="false"></span>
         <span class="sr caption">Kabelky</span>
       </button>
-      <button class="piece" data-topic="Kytice" data-blurb="Jeden květ do vázy, nebo celá kytice pro někoho blízkého? Vyberte si oblíbené květiny a barvy." aria-haspopup="dialog">
+      <button class="piece" data-anchor="inspirace-kvetiny" data-topic="Kytice" data-blurb="Jeden květ do vázy, nebo celá kytice pro někoho blízkého? Vyberte si oblíbené květiny a barvy." aria-haspopup="dialog">
         <span class="photo"><img src="media/kytice.webp" width="1122" height="1402" alt="Háčkovaná kytice s kopretinami a žlutými tulipány" loading="lazy" draggable="false"></span>
         <span class="sr caption">Květiny</span>
       </button>
-      <button class="piece" data-topic="Oblečení" data-blurb="Krátký top na léto, nebo svetr s kvítky? Začněme střihem, který nosíte nejraději." aria-haspopup="dialog">
+      <button class="piece" data-anchor="inspirace-obleceni" data-topic="Oblečení" data-blurb="Krátký top na léto, nebo svetr s kvítky? Začněme střihem, který nosíte nejraději." aria-haspopup="dialog">
         <span class="photo"><img src="media/svetr.webp" width="1122" height="1402" alt="Smetanový háčkovaný kardigan s růžovými kvítky" loading="lazy" draggable="false"></span>
         <span class="sr caption">Oblečení</span>
       </button>
-      <button class="piece" data-topic="Deka či dekorace" data-blurb="Deka na pohovku, kobereček k posteli nebo drobná dekorace. Napovězte mi, kam kousek přijde a jaké barvy u vás doma převládají." aria-haspopup="dialog">
+      <button class="piece" data-anchor="inspirace-do-bytu" data-topic="Deka či dekorace" data-blurb="Deka na pohovku, kobereček k posteli nebo drobná dekorace. Napovězte mi, kam kousek přijde a jaké barvy u vás doma převládají." aria-haspopup="dialog">
         <span class="photo"><img src="media/deka.webp" width="1122" height="1402" alt="Detail zelené a smetanové háčkované deky s motivem kopretin" loading="lazy" draggable="false"></span>
         <span class="sr caption">Do bytu</span>
       </button>
-      <button class="piece" data-topic="Hračka na mazlení" data-blurb="Které zvířátko má budoucí majitel nejraději? Připište i přibližnou velikost a barvu." aria-haspopup="dialog">
+      <button class="piece" data-anchor="inspirace-hracky" data-topic="Hračka na mazlení" data-blurb="Které zvířátko má budoucí majitel nejraději? Připište i přibližnou velikost a barvu." aria-haspopup="dialog">
         <span class="photo"><img src="media/zajic.webp" width="1122" height="1402" alt="Háčkovaný zajíček v zeleném svetříku" loading="lazy" draggable="false"></span>
         <span class="sr caption">Hračky</span>
       </button>
@@ -386,7 +401,7 @@
   </a>
   <div class="footLinks">
     <span class="copyright">Copyright © 2027</span>
-    <a href="blog.html">Blog</a>
+    <a href="blog.html" aria-label="Blog o háčkování">Blog</a>
     <a href="gdpr.html">GDPR</a>
   </div>
   <a href="#pribeh" class="top">Zpět nahoru <svg aria-hidden="true"><use href="#dolu"/></svg></a>

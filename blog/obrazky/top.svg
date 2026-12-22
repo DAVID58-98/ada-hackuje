@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+  <title>Šířka a délka topu</title>
+  <defs>
+    <pattern id="loops" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M1 1Q1 8 8 11Q15 8 15 1M8 11V3" stroke="#fff9dc" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".55"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="M1 1L5 3 1 5" fill="none" stroke="#3b4937" stroke-width="1"/></marker>
+    <g id="flower" fill="#fffdf3" stroke-width="1.5"><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(0)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(40)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(80)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(120)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(160)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(200)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(240)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(280)"/><ellipse cy="-19" ry="17" rx="8.5" transform="rotate(320)"/><circle r="11" fill="#e1ae5e"/></g><path id="vest" d="M116 240Q184 203 155 108H188Q248 288 308 108H341Q312 203 380 240Q361 326 384 416H112Q135 326 116 240Z"/>
+  </defs>
+  <rect width="600" height="600" fill="#ece0cb"/>
+  <g stroke="#3b4937" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    
+  <use href="#vest" fill="#889c7f"/><use href="#vest" fill="url(#loops)"/>
+  <path d="M124 235Q182 197 164 116M372 235Q313 197 332 116M182 115Q206 305 314 115" stroke="#f8ebce" stroke-width="3" stroke-dasharray="3 7"/>
+  <path d="M112 415H384L383 459H113Z" fill="#697e62"/>
+  <path d="M113 424H383M113 451H383" stroke="#f5e6ca" stroke-dasharray="3 8"/>
+  <path d="M113 459q10.4 30 20.8 0" fill="#869879"/><path d="M133.8 459q10.4 30 20.8 0" fill="#869879"/><path d="M154.6 459q10.4 30 20.8 0" fill="#869879"/><path d="M175.4 459q10.4 30 20.8 0" fill="#869879"/><path d="M196.2 459q10.4 30 20.8 0" fill="#869879"/><path d="M217 459q10.4 30 20.8 0" fill="#869879"/><path d="M237.8 459q10.4 30 20.8 0" fill="#869879"/><path d="M258.6 459q10.4 30 20.8 0" fill="#869879"/><path d="M279.4 459q10.4 30 20.8 0" fill="#869879"/><path d="M300.20000000000005 459q10.4 30 20.8 0" fill="#869879"/><path d="M321 459q10.4 30 20.8 0" fill="#869879"/><path d="M341.8 459q10.4 30 20.8 0" fill="#869879"/><path d="M362.6 459q10.4 30 20.8 0" fill="#869879"/>
+  <use href="#flower" transform="translate(314 356) rotate(15) scale(1.3)"/>
+  <path d="M343 355Q374 335 368 310M289 380Q255 392 247 363"/>
+  <path d="M347 109H457M397 472H457" stroke-width="2" stroke-dasharray="5 7"/>
+  <path d="M447 110V470" marker-start="url(#arrow)" marker-end="url(#arrow)"/><text x="483" y="292" transform="rotate(90 483 292)" text-anchor="middle" fill="#303c2b" font-size="26" font-family="Georgia,serif" font-style="italic" stroke="none">délka</text>
+  <path d="M120 262H376" stroke="#fbf4df" stroke-width="45"/><path d="M126 262H370" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="208" y="243" width="80" height="40" stroke="none" fill="#fbf4df"/><text x="248" y="270"  text-anchor="middle" fill="#303c2b" font-size="26" font-family="Georgia,serif" font-style="italic" stroke="none">šířka</text>
+
+  </g>
+</svg>

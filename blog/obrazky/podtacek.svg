@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 600 600">
+  <title>Podtácek s patnácti sloupky a dvěma značkami na krajích</title>
+  <defs>
+    <pattern id="loops" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M1 1Q1 8 8 11Q15 8 15 1M8 11V3" stroke="#fff9dc" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".55"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="M1 1L5 3 1 5" fill="none" stroke="#3b4937" stroke-width="1"/></marker>
+    <pattern id="stitch" width="24" height="20" patternUnits="userSpaceOnUse" x="120" y="145"><path d="M0 0Q0 13 12 18Q24 13 24 0M12 18V10" stroke="#f9d79c" stroke-width="3.2" fill="none"/></pattern>
+  </defs>
+  <rect width="600" height="600" fill="#e9d8c6"/>
+  <g stroke="#3b4937" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    
+  <path d="M129 132C70 162 95 50 42 79Q20 95 34 125M468 473Q564 448 546 523C530 566 477 525 515 503Q547 484 581 509" stroke="#755036" stroke-width="7"/>
+  <rect x="119" y="120" width="362" height="360" rx="15" fill="#bf7952" stroke-width="4"/>
+  <path d="M132 475H468V148H132Z" fill="url(#stitch)" stroke="none"/>
+  <path d="M121 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M145 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M169 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M193 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M217 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M241 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M265 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M289 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M313 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M337 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M361 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M385 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M409 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M433 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/><path d="M457 124q11 -8 22 0q1 23 -11 23q-12 0 -11 -23Z" stroke-width="2.2" fill="#f4daaf"/>
+  <path d="M126 132Q92 146 86 122Q83 104 119 81Q144 61 153 85Q165 99 133 131M474 132Q508 146 514 122Q517 104 481 81Q456 61 447 85Q435 99 467 131" stroke-width="8" stroke="#384c3f"/>
+  <circle cx="300" cy="316" r="129" stroke="none" fill="#613719" opacity=".25"/>
+  <path d="M396 264Q480 202 492 254Q498 288 412 309L412 284Q475 266 459 254Q456 249 405 284Z" fill="#f9f5e9"/>
+  <circle cx="300" cy="304" r="121" fill="#fff6e2"/>
+  <circle cx="300" cy="304" r="99" fill="#8e563b"/>
+  <path d="M299 339Q230 284 268 265Q290 255 299 279Q320 245 340 272Q356 296 299 339Z" fill="#fae8c6" stroke="none"/>
+  <path d="M220 310Q231 396 330 379" stroke="#edb587" stroke-width="5"/>
+  
+  </g>
+</svg>
